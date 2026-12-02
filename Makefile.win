@@ -1,0 +1,54 @@
+# Project: PS2 ISO Rebuilder v3.3
+# Makefile created by Dev-C++ 5.11
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+RES      = PS2_ISO_Rebuilder_v3.3_private.res
+OBJ      = main.o dump_isofiles.o build_iso.o ISO9660_parser.o yu_gi_oh_dm_GX.o DMC_LBA_Fixer.o Refpack/refdecode.o Fifa_Street2_LBA_Fixer.o $(RES)
+LINKOBJ  = main.o dump_isofiles.o build_iso.o ISO9660_parser.o yu_gi_oh_dm_GX.o DMC_LBA_Fixer.o Refpack/refdecode.o Fifa_Street2_LBA_Fixer.o $(RES)
+LIBS     = -L"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib" -L"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/lib" -static-libgcc -s
+INCS     = -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include"
+CXXINCS  = -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include/c++"
+BIN      = "PS2 ISO Rebuilder v3.3.exe"
+CXXFLAGS = $(CXXINCS) -Ofast -std=c99
+CFLAGS   = $(INCS) -Ofast -std=c99
+RM       = rm.exe -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CC) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+main.o: main.c
+	$(CC) -c main.c -o main.o $(CFLAGS)
+
+dump_isofiles.o: dump_isofiles.c
+	$(CC) -c dump_isofiles.c -o dump_isofiles.o $(CFLAGS)
+
+build_iso.o: build_iso.c
+	$(CC) -c build_iso.c -o build_iso.o $(CFLAGS)
+
+ISO9660_parser.o: ISO9660_parser.c
+	$(CC) -c ISO9660_parser.c -o ISO9660_parser.o $(CFLAGS)
+
+yu_gi_oh_dm_GX.o: yu_gi_oh_dm_GX.c
+	$(CC) -c yu_gi_oh_dm_GX.c -o yu_gi_oh_dm_GX.o $(CFLAGS)
+
+DMC_LBA_Fixer.o: DMC_LBA_Fixer.c
+	$(CC) -c DMC_LBA_Fixer.c -o DMC_LBA_Fixer.o $(CFLAGS)
+
+Refpack/refdecode.o: Refpack/refdecode.c
+	$(CC) -c Refpack/refdecode.c -o Refpack/refdecode.o $(CFLAGS)
+
+Fifa_Street2_LBA_Fixer.o: Fifa_Street2_LBA_Fixer.c
+	$(CC) -c Fifa_Street2_LBA_Fixer.c -o Fifa_Street2_LBA_Fixer.o $(CFLAGS)
+
+PS2_ISO_Rebuilder_v3.3_private.res: PS2_ISO_Rebuilder_v3.3_private.rc 
+	$(WINDRES) -i PS2_ISO_Rebuilder_v3.3_private.rc --input-format=rc -o PS2_ISO_Rebuilder_v3.3_private.res -O coff 
+
