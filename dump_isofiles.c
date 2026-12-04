@@ -68,14 +68,14 @@ void Dump_ISOFiles(FILE *isofile, char *iso_filelist,
 	{  // loop n times - 1 per element
 		for (int j = 0; j < ISO.count - i - 1; j++)
 	   	{ // last i elements are sorted already            
-        	ISO_Record *r = &ISO.records[i];
-        	ISO_Record *r1 = &ISO.records[i + 1];
+        	ISO_Record *r = &ISO.records[j];
+        	ISO_Record *r1 = &ISO.records[j + 1];
         	
 			if (r->LBA > r1->LBA)
 			{  // swop if order is broken
-				ISO_Record tmp = ISO.records[i];
-				ISO.records[i] = ISO.records[i + 1];
-				ISO.records[i + 1] = tmp;
+				ISO_Record tmp = ISO.records[j];
+				ISO.records[j] = ISO.records[j + 1];
+				ISO.records[j + 1] = tmp;
             }
 		}
 	}
